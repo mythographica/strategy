@@ -601,8 +601,9 @@
 			function interceptedDefine () {
 				var args = Array.prototype.slice.call(arguments);
 				if (typeof args[0] !== 'string') {
-					// source-form define(instance, 'Name', ...) — not a
-					// module-level declaration; let core handle it
+					// define(SomeFunction | SomeClass) — the type is named by
+					// the function or class itself; no swap is staged for it,
+					// let core handle it
 					return origDefine.apply(mnemonica, args);
 				}
 				var name = args[0];

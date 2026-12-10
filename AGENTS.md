@@ -129,6 +129,11 @@ commands-mcp/                     context: MCP (local)
   ws/instantiate.js                      ws_instantiate  → store['ws']
   ws/eval.js                             ws_eval         → store['ws']
   ws/session.js                          ws_session      → store['ws']
+  ws/patch.js                            ws_patch        → store['ws']
+  ws/rollback.js                         ws_rollback     → store['ws']
+  ws/patched.js                          ws_patched      → store['ws']
+  ws/reload.js                           ws_reload       → store['ws']
+  ws/live-edit.js                        ws_live_edit    → store['ws']
 
 commands-rpc/                     context: RPC (orchestrate CDP here)
   CDP/connection.js                      rpc_connection   (canonical; stores the cdp node; named slots → store['cdp:<slot>'])
@@ -307,7 +312,7 @@ in `mnemographica/AGENTS.md` (headless-instance notes).
 ## Dependency policy
 
 Real pinned ranges, no `^0.x` placeholders. `mnemonica` is a peer
-(`^1.3.1`) and a devDependency (for build/tests). Note the peer is about
+(`^1.4.9`) and a devDependency (for build/tests). Note the peer is about
 API compatibility of the extraction scripts, not about sharing a process —
 the target's mnemonica copy is always the one that matters at runtime.
 `ws` is a runtime dependency: the strategy-side WS client only; the
