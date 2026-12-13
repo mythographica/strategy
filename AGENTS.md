@@ -312,7 +312,7 @@ in `mnemographica/AGENTS.md` (headless-instance notes).
 ## Dependency policy
 
 Real pinned ranges, no `^0.x` placeholders. `mnemonica` is a peer
-(`^1.4.9`) and a devDependency (for build/tests). Note the peer is about
+(`^1.5.2`) and a devDependency (for build/tests). Note the peer is about
 API compatibility of the extraction scripts, not about sharing a process —
 the target's mnemonica copy is always the one that matters at runtime.
 `ws` is a runtime dependency: the strategy-side WS client only; the

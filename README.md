@@ -321,6 +321,17 @@ stack depth and sources. Every patch gets an automatic, unique
 searches each version separately. Unmarked requests never see a patch; the
 released behaviour is always one rollback away.
 
+The patch boundary is the constructor, not the consumer. A patch that
+changes what the handler assigns (fields added, renamed or dropped) does
+not migrate code that READS the old fields: response DTOs, serializers
+and views keep their old expectations and can fail on patched instances
+— an HTTP 500 from a DTO reading a removed field is a consumer-shape
+mismatch, not a failed patch. Fixed-shape response types likewise do
+not include new fields until they are themselves updated. Demonstrated
+live 2026-12-10 (grok, tactica-nestjs + infer-debug): value patch,
+shape patch, rollback and unmarked-request isolation all held while the
+DTO wall showed exactly this behaviour.
+
 ### Mode 2 — module reload with compiled JS
 
 Only JS runs: the app is its built package, compiled with
